@@ -10,6 +10,15 @@ Compare product revenue, inspect a sales heatmap and backtest linear or seasonal
 
 ![SalesScope with synthetic sample data](dashboard.png)
 
+## Workflow and architecture
+
+```mermaid
+flowchart TD
+    N0["Monthly product sales"] --> N1["Multiply units by price"] --> N2["Rank products by revenue"] --> N3["Six-month heatmap"]
+    N1 --> N4["Split months chronologically"] --> N5["Fit linear or seasonal model"] --> N6["Compare predictions with holdout"]
+    N4 --> N7["Recent actual revenue"] --> N6
+```
+
 ## Explore your data
 
 Start with the built-in example, then choose **Upload CSV** to replace it. Use a UTF-8 file with a header, up to 5,000 rows and 1 MB. Download the filtered report with **Export CSV**. Reset restores the sample.
