@@ -19,6 +19,22 @@ flowchart TD
     N4 --> N7["Recent actual revenue"] --> N6
 ```
 
+## How R and Shiny work in this app
+
+[app.R](app/app.R) defines the Shiny controls and the R calculations. For GitHub Pages, [build.R](build.R) exports the app with Shinylive. The browser loads webR to execute R locally. When an input changes, Shiny reruns the dashboard code and calls `analyze(data(),input)` with the current data and settings.
+
+**Switch on seasonal forecasting**
+
+1. R totals monthly revenue and adds sine and cosine terms to the trend to capture an annual cycle.
+2. Inside `predict_from()`, `lm()` fits the model on the first `k` months. R sets aside the last quarter of the history, up to six months, to measure mean absolute error.
+3. For future months, R fits the model using all observed months. Shiny displays the forecast separately from the predictions used to measure error.
+
+From [app.R](app/app.R#L125)
+
+```r
+fit <- lm(form,data=df[seq_len(k),])
+```
+
 ## Explore your data
 
 Start with the built-in example, then choose **Upload CSV** to replace it. Use a UTF-8 file with a header, up to 5,000 rows and 1 MB. Download the filtered report with **Export CSV**. Reset restores the sample.
