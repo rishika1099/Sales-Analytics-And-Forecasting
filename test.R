@@ -1,0 +1,18 @@
+source("app/app.R")
+d <- parse_data(csv_text(example))
+stopifnot(inherits(try(parse_data("wrong\nx"),silent=TRUE),"try-error"))
+inp <- list(product="All",method="Linear trend",horizon="3")
+r <- analyze(d,inp)
+stopifnot(nrow(r$rows)>0,nchar(csv_text(r$rows))>50)
+stopifnot(sum(r$rows$period=="Forecast")==3,all(is.finite(r$rows$predicted)))
+inp$method <- "Seasonal trend"
+stopifnot(sum(analyze(d,inp)$rows$period=="Holdout")==6)
+testServer(server, {
+  do.call(session$setInputs, list(product="All",method="Linear trend",horizon="3"))
+  stopifnot(grepl("Export CSV",output$dashboard$html))
+  session$setInputs(upload=list(text="wrong\nx",name="wrong.csv"))
+  stopifnot(grepl("Check your file",output$dashboard$html))
+  session$setInputs(upload=list(text=csv_text(example),name="valid.csv"))
+  stopifnot(grepl("Export CSV",output$dashboard$html))
+})
+cat(brand, "checks passed\n")
