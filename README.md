@@ -1,5 +1,9 @@
 # SalesScope
 
+**Subject**  Programming for Data Science (R and Shiny)
+
+**Concepts**  Linear regression, seasonal features, holdout evaluation and heatmaps
+
 Compare product revenue, inspect a sales heatmap and backtest linear or seasonal forecasts.
 
 **[Launch the interactive dashboard](https://rishika1099.github.io/Sales-Analytics-And-Forecasting/)** · [Sample CSV](sample.csv) · [Shiny source](app/app.R)
